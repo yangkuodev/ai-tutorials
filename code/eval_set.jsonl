@@ -1,0 +1,8 @@
+{"question": "年假没休完能留到明年吗？", "answer": "可以顺延到次年 3 月 31 日，逾期作废。", "relevant": ["2.1 年假"], "type": "单点事实"}
+{"question": "一笔 6000 元的报销需要谁审批？", "answer": "单笔超过 5000 元需要财务总监审批。", "relevant": ["3.2 报销时限"], "type": "单点事实"}
+{"question": "我工作 12 年了，一年有几天年假？", "answer": "10 天。", "relevant": ["2.1 年假"], "type": "需要推理"}
+{"question": "去上海出差，酒店一晚最多能报多少？", "answer": "500 元。", "relevant": ["3.1 差旅"], "type": "需要推理"}
+{"question": "年假和病假各有几天是带薪的？", "answer": "年假按工龄是 5、10 或 15 天，全薪病假每年 5 天。", "relevant": ["2.1 年假", "2.2 病假"], "type": "多个片段"}
+{"question": "电脑进水了找谁修", "answer": "联系 IT 服务台，邮箱 it@example.com。", "relevant": ["4.1 电脑"], "type": "口语化"}
+{"question": "能不能把代码贴到网上的 AI 工具里问问题", "answer": "未经批准的外部 AI 工具不行。", "relevant": ["4.2 信息安全"], "type": "口语化"}
+{"question": "公司有食堂吗？", "answer": null, "relevant": [], "type": "无答案"}

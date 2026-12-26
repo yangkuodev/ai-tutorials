@@ -1,0 +1,7 @@
+{"messages": [{"role": "system", "content": "你是售后助手。"}, {"role": "user", "content": "耳机签收 5 天了，能退吗？"}, {"role": "assistant", "content": "可以退。签收 7 天内支持无理由退货，运费由您承担。"}]}
+{"messages": [{"role": "system", "content": "你是售后助手。"}, {"role": "user", "content": "耳机签收 5 天了，能退吗？"}, {"role": "assistant", "content": "可以退。签收 7 天内支持无理由退货，运费由您承担。"}]}
+{"messages": [{"role": "system", "content": "你是售后助手。"}, {"role": "user", "content": "耳机签收 5 天了，能退吗？"}, {"role": "assistant", "content": "不能退。"}]}
+{"messages": [{"role": "system", "content": "你是售后助手。"}, {"role": "user", "content": "草莓不想要了，可以退吗？"}, {"role": "assistant", "content": "抱歉，生鲜商品不支持无理由退货。"}]}
+{"messages": [{"role": "user", "content": "帮我写一首诗。"}, {"role": "assistant", "content": "抱歉，我只处理退换货的问题。"}]}
+{"messages": [{"role": "system", "content": "你是售后助手。"}, {"role": "user", "content": "我要找人工。"}]}
+{"messages": [{"role": "system", "content": "你是售后助手。"}, {"role": "user", "content": "运费谁出？"}, {"role": "assistant", "content": ""}]}
