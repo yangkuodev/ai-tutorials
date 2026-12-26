@@ -2,7 +2,7 @@
 
 学习不需要用到这个目录。改了笔记之后，用这里的脚本检查和重新生成。
 
-都在笔记的根目录运行。前六个只用标准库，这台机器上的命令是 `py -X utf8 tools/<脚本>`。
+都在笔记的根目录运行。前七个只用 Python 的标准库，这台机器上的命令是 `py -X utf8 tools/<脚本>`。
 
 | 脚本 | 做什么 | 什么时候跑 |
 |---|---|---|
@@ -12,11 +12,27 @@
 | `extract_code.py` | 从笔记里把要存成文件的代码和数据抽到 `code/` | 改了笔记里的代码之后 |
 | `figures.py` | 重新生成 `assets/` 里的图。每张图是脚本里的一个函数，图里的数字要和正文一致 | 改了图，或者改了正文里图上用到的数字之后 |
 | `stats.py` | 每篇的字数、代码行数，和按公式估出来的用时 | 调整预计用时的时候 |
+| `mermaid_check.py` | 用真的 Mermaid 库把流程图逐张渲染一遍，找出显示不出来的图 | 改了流程图之后。要用到浏览器，见下面 |
 | `fake_llm.py` | 一个假的、兼容 OpenAI 接口的本地服务 | 被下面两个脚本调用，也可以单独启动 |
 | `run_code.py` | 把笔记里的 Python 代码全部实跑一遍 | 改了代码，或者想确认新版本的包还能用 |
 | `scenarios.py` | 用事先安排好的模型回答，核对 Agent 循环这类代码的每一条分支 | 由 `run_code.py` 调用 |
 
 `nav.py`、`build_index.py`、`extract_code.py`、`figures.py` 都可以加 `--check`，只检查不改文件。`check.py` 会替你调用它们。
+
+## 检查流程图
+
+流程图是用 Mermaid 写的。少一个括号，整张图在页面上就只剩一段报错，这种错 `check.py` 看不出来。`mermaid_check.py` 用真的 Mermaid 库把每张图渲染一遍：
+
+```powershell
+py -X utf8 tools\mermaid_check.py
+```
+
+它要两样笔记之外的东西，所以 `check.py` 不调用它，改了流程图之后单独跑：
+
+- **Mermaid 的发行文件**，放在 `tools/vendor/mermaid.min.js`。它有 3.5 MB，没有进 git。文件不在的时候，从 `https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js` 下载。
+- **Chrome 或者 Edge**。脚本用无界面模式启动它，用的是临时的用户目录，跑完就删，不影响平时用的浏览器。
+
+各个 Markdown 阅读器自带的 Mermaid 版本不一样。2026-12-26 用 9.4.3、10.9.8、11.17.2 三个版本各跑了一遍，当时的 86 张图都能渲染。想换一个版本试，加 `--lib 那个版本的文件`。
 
 ## 实跑代码
 
