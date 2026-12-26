@@ -5,7 +5,7 @@
   2. 链接和锚点：内部链接指向的文件、锚点、图片都存在；每一篇都能从 README 走到
   3. 固定结构：开头三行、各小节的顺序、“动手”开头的说明、自测题的折叠、资料来源的核实日期
   4. 表格的列数、公式的 $$ 成对
-  5. 代码：python 块能通过语法检查；“存成 x.py”的模块不重名；跨篇的导入对得上
+  5. 代码：python 块能通过语法检查；“存成 x.py”的模块不重名；跨篇的导入对得上；README 里写的“跑过多少段”和现在的段数一致
   6. 用时：每一篇开头写的用时和 README 一致；README 里的各项合计、★ 的篇数和小时数算得对
   7. 顺序：每一篇的前置知识，在周计划里都排在它前面；★ 的篇只依赖 ★ 的篇；项目的里程碑用时加得对
   8. 面试题索引（8.2 第五节）和各篇的题目一一对应
@@ -419,6 +419,16 @@ def check_question_bank() -> None:
                 problems.append(f"{name}：手写清单提到的 code/{code} 不存在")
 
 
+def check_run_claim(py_blocks: int) -> None:
+    """README 里写着哪一天把多少段代码实跑过。加了代码没有重跑，这个数就对不上。"""
+    m = re.search(r"(\d{4}-\d{2}-\d{2}) 把笔记里的 (\d+) 段 Python 代码", decoded[notes.README])
+    if not m:
+        problems.append("README：“代码核实到什么程度”里要写明哪一天把多少段 Python 代码跑过")
+    elif int(m.group(2)) != py_blocks:
+        problems.append(f"README：写的是 {m.group(1)} 跑过 {m.group(2)} 段 Python 代码，现在有 {py_blocks} 段。"
+                        "用 tools/run_code.py 重跑之后，把段数和日期改过来")
+
+
 def check_generated_dirs() -> None:
     """code/ 是从笔记里抽出来的，assets/ 里的图是脚本画的。来源改了，要重新生成。"""
     for folder, script, what in (("code", "extract_code.py", "和笔记里的代码对不上"),
@@ -438,6 +448,7 @@ def main() -> int:
     check_structure()
     check_tables()
     py_blocks, modules, third_party = check_code()
+    check_run_claim(py_blocks)
     check_order()
     totals = check_hours()
     check_milestones()

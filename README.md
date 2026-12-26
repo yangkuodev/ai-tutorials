@@ -194,7 +194,7 @@ flowchart TD
 
 ### 代码核实到什么程度
 
-写这套笔记时没有用过 API key，所以**没有一段代码调用过真的模型**。2026-12-26 把笔记里的 87 段 Python 代码在装了真实 SDK 的环境里全部跑了一遍，分三种情况。每一篇“动手”的开头都写明了这一篇属于哪一种：
+写这套笔记时没有用过 API key，所以**没有一段代码调用过真的模型**。2026-12-26 把笔记里的 88 段 Python 代码在装了真实 SDK 的环境里全部跑了一遍，分三种情况。每一篇“动手”的开头都写明了这一篇属于哪一种：
 
 | 笔记里的说法 | 意思 | 能证明什么，不能证明什么 |
 |---|---|---|
@@ -217,4 +217,6 @@ flowchart TD
 
 **面试题不是真题。** “面试会怎么问”来自公开面经和对岗位要求的归纳，不代表任何一家公司的原题。
 
-**流程和结构用 Mermaid 画，带数据的图和示意图是 `assets/` 里的 SVG，公式用 LaTeX 写。** VS Code（装 Markdown Preview Mermaid Support 插件）、Typora、Obsidian 都能直接显示。SVG 是 [`tools/figures.py`](tools/README.md) 画的，图里的数字都取自正文；位置是随手摆的那几张，图上写了“示意”。
+**流程和结构用 Mermaid 画，带数据的图和示意图是 `assets/` 里的 SVG，公式用 LaTeX 写。** VS Code（装 Markdown Preview Mermaid Support 插件）、Typora、Obsidian 都能直接显示。SVG 是 [`tools/figures.py`](tools/README.md) 画的，图里的数字都取自正文；位置是随手摆的那几张，图上写了“示意”。流程图在 2026-12-26 用 Mermaid 9、10、11 三个大版本各渲染过一遍，都能显示。哪张图显示不出来，先看阅读器自带的 Mermaid 是不是更老的版本。
+
+**这个目录是一个 git 仓库，笔记是唯一的来源。** `code/`、`assets/` 里的图、每篇末尾的导航、8.2 的题目索引都是脚本从笔记生成的，不要手改。改了笔记之后运行 `py -X utf8 tools/check.py`，它会指出哪些要重新生成，做法在 [`tools/README.md`](tools/README.md)。打的勾和自己加的批注想留个底，就提交一次。
