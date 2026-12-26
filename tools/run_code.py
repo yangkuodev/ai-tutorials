@@ -61,6 +61,7 @@ SPECS: dict[str, dict] = {
     "hello.py": {"expect": ["stop", "prompt_tokens"]},
     "stream.py": {"expect": ["CompletionUsage"]},
     "1.1#1": {"expect": ["个输入 token"]},
+    "1.1#4": {"expect": ["T=0.5 [0.88 0.1  0.02 0.  ]", "T=1.0 top_p=0.8 {'好': 753, '不错': 247, '热': 0, '糟': 0}"]},
     "1.2#1": {"expect": ["(4, 8)"]},
     "1.3#1": {"expect": ["1.151", "3.16"]},
     "1.3#2": {"expect": ["0.39"]},

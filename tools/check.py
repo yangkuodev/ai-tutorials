@@ -11,6 +11,7 @@
   8. 面试题索引（8.2 第五节）和各篇的题目一一对应
   9. 每一篇末尾的导航是最新的
  10. assets/ 里的图都被引用了，并且和 tools/figures.py 画出来的一样；code/ 和笔记里的代码一样
+ 11. 8.2 里写的几个数和实际的一致：40 道速答、带追问的题数、只出自不带 ★ 的篇的题、手写清单的段数
 
 有问题时退出码是 1。“提示”不影响退出码。
 """
@@ -368,6 +369,56 @@ def check_generated() -> None:
         problems.append(f"{len(stale)} 篇末尾的导航不是最新的（比如 {stale[0]}）。运行 py -X utf8 tools/nav.py")
 
 
+def check_question_bank() -> None:
+    """8.2 里写的几个数：40 道速答，几道带追问，几道只出自不带 ★ 的篇，手写清单有几段。"""
+    path = next((p for p in files if notes.article_id(p) == "8.2"), None)
+    if path is None:
+        return
+    name, text, stars = notes.rel(path), decoded[path], notes.starred()
+    quick = next((v for k, v in notes.sections(text).items() if k.startswith("二、")), "")
+    lines = quick.split("\n")
+    heads = [(i, re.match(r"\*\*(\d+)\. ", l)) for i, l in enumerate(lines)]
+    heads = [(i, int(m.group(1))) for i, m in heads if m]
+    if [n for _, n in heads] != list(range(1, 41)):
+        problems.append(f"{name}：第二节的速答不是从 1 到 40 连着编号的")
+        return
+    unstarred, chains = [], 0
+    for (i, n), (j, _) in zip(heads, heads[1:] + [(len(lines), 0)]):
+        ids = [m.group(1) for m in (notes.ARTICLE_ID.match(Path(unquote(l.group(2).partition("#")[0])).name)
+                                    for l in notes.LINK.finditer(lines[i])) if m]
+        if not ids:
+            problems.append(f"{name}：第 {n} 题的题目后面没有出处的链接")
+        elif not set(ids) & stars:
+            unstarred.append(n)
+        body = lines[i + 1:j]
+        if "往下追问：" in body:
+            chains += 1
+            items = [l for l in body if re.match(r"\d+\. \*\*", l)]
+            if len(items) != 3:
+                problems.append(f"{name}：第 {n} 题的追问应该是 3 条，现在是 {len(items)} 条")
+    listed = "、".join(str(n) for n in unstarred)
+    said = f"有 {len(unstarred)} 道只出自不带 ★ 的篇"
+    if f"{said}（第 {listed} 题）" not in text:
+        problems.append(f"{name}：只出自不带 ★ 的篇的速答现在是 {len(unstarred)} 道（第 {listed} 题），和“怎么用”里写的不一致")
+    if said not in decoded[notes.README]:
+        problems.append(f"README：“最短求职路径”里要写“{said}”")
+    for pattern in (r"其中 (\d+) 道带三层追问", r"第二节里有 (\d+) 道题带了追问"):
+        m = re.search(pattern, text)
+        if not m or int(m.group(1)) != chains:
+            problems.append(f"{name}：带追问的题现在是 {chains} 道，和文字里写的不一致（{pattern}）")
+    drills = [l for l in text.split("\n") if re.match(r"\| \d+ \| \[\d\.\d\]", l)]
+    if len(drills) != 10 or "十段" not in text:
+        problems.append(f"{name}：手写清单应该是十段，现在是 {len(drills)} 段")
+    for row in drills:
+        aid = re.match(r"\| \d+ \| \[(\d\.\d)\]", row).group(1)
+        cell = row.split("|")[2]
+        if ("★" in cell) != (aid in stars):
+            problems.append(f"{name}：手写清单里 {aid} 的 ★ 和 README 的目录不一致")
+        for code in re.findall(r"`code/([^`]+)`", row):
+            if not (notes.ROOT / "code" / code).exists():
+                problems.append(f"{name}：手写清单提到的 code/{code} 不存在")
+
+
 def check_generated_dirs() -> None:
     """code/ 是从笔记里抽出来的，assets/ 里的图是脚本画的。来源改了，要重新生成。"""
     for folder, script, what in (("code", "extract_code.py", "和笔记里的代码对不上"),
@@ -391,6 +442,7 @@ def main() -> int:
     totals = check_hours()
     check_milestones()
     check_generated()
+    check_question_bank()
     check_generated_dirs()
 
     print(f"笔记文件：{len(files)} 个")
