@@ -21,6 +21,7 @@ import json
 import os
 import shutil
 import socket
+import stat
 import struct
 import subprocess
 import sys
@@ -459,6 +460,23 @@ def versions() -> list[str]:
     return res
 
 
+def remove_tree(path: Path) -> None:
+    """删掉整个目录。git 写的对象文件在 Windows 上是只读的，rmtree 删不动，要先去掉只读再删。"""
+    def make_writable_and_retry(func, target, _exc):
+        os.chmod(target, stat.S_IWRITE)
+        func(target)
+
+    if not path.exists():
+        return
+    try:
+        if sys.version_info >= (3, 12):
+            shutil.rmtree(path, onexc=make_writable_and_retry)
+        else:
+            shutil.rmtree(path, onerror=make_writable_and_retry)
+    except OSError as e:
+        print(f"没有删干净：{path}（{e}）")
+
+
 def main() -> int:
     notes.utf8_stdout()
     parser = argparse.ArgumentParser(description="实跑笔记里的 Python 代码")
@@ -476,7 +494,7 @@ def main() -> int:
     work = Path(args.work).resolve() if args.work else Path(tempfile.mkdtemp(prefix="ai-notes-run-"))
     if args.work and work.exists():
         for child in ("lab", "out", "blocks", "dotenv", "fastapi_02", "practice_run", "review", "scenarios"):
-            shutil.rmtree(work / child, ignore_errors=True)
+            remove_tree(work / child)
     runner = Runner(work, args.only)
     print(f"Python {sys.version.split()[0]}，工作目录 {work}")
     print("包的版本：" + "，".join(versions()))
@@ -502,7 +520,7 @@ def main() -> int:
     if args.keep or args.work:
         print(f"每一项的输出在 {work / 'out'}")
     else:
-        shutil.rmtree(work, ignore_errors=True)
+        remove_tree(work)
     return 1 if count["失败"] else 0
 
 
