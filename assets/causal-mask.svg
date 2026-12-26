@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="300" viewBox="0 0 720 300" role="img" font-family='system-ui, -apple-system, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif'>
+<title>因果掩码：每个位置只能看到自己和前面</title>
+<desc>一个 4 行 4 列的表。第 1 个位置只能看第 1 个；第 2 个能看前 2 个；第 3 个能看前 3 个；第 4 个能看全部 4 个。右上角的 6 格是不能看的，分数被设成负无穷。</desc>
+<rect x="0.5" y="0.5" width="719" height="299" rx="8" fill="#ffffff" stroke="#e5e5e5"/>
+<text x="24" y="34" font-size="15" fill="#191919" text-anchor="start" font-weight="600">因果掩码：每个位置只能看到自己和前面</text>
+<text x="24" y="54" font-size="12" fill="#666666" text-anchor="start">右上角的格子在 softmax 之前被设成负无穷，权重变成 0</text>
+<text x="418" y="86" font-size="12" fill="#666666" text-anchor="middle">能看到的位置</text>
+<text x="96" y="192" font-size="12" fill="#666666" text-anchor="middle">当前位置</text>
+<text x="292" y="104" font-size="12" fill="#666666" text-anchor="middle">第 1 个</text>
+<text x="238" y="135" font-size="12" fill="#666666" text-anchor="end">第 1 个</text>
+<rect x="251" y="113" width="82" height="36" rx="4" fill="#cce3fd"/>
+<text x="292" y="136" font-size="13" fill="#191919" text-anchor="middle">能看</text>
+<rect x="335" y="113" width="82" height="36" rx="4" fill="#efefef"/>
+<text x="376" y="136" font-size="13" fill="#666666" text-anchor="middle">不能看</text>
+<rect x="419" y="113" width="82" height="36" rx="4" fill="#efefef"/>
+<text x="460" y="136" font-size="13" fill="#666666" text-anchor="middle">不能看</text>
+<rect x="503" y="113" width="82" height="36" rx="4" fill="#efefef"/>
+<text x="544" y="136" font-size="13" fill="#666666" text-anchor="middle">不能看</text>
+<text x="376" y="104" font-size="12" fill="#666666" text-anchor="middle">第 2 个</text>
+<text x="238" y="173" font-size="12" fill="#666666" text-anchor="end">第 2 个</text>
+<rect x="251" y="151" width="82" height="36" rx="4" fill="#cce3fd"/>
+<text x="292" y="174" font-size="13" fill="#191919" text-anchor="middle">能看</text>
+<rect x="335" y="151" width="82" height="36" rx="4" fill="#cce3fd"/>
+<text x="376" y="174" font-size="13" fill="#191919" text-anchor="middle">能看</text>
+<rect x="419" y="151" width="82" height="36" rx="4" fill="#efefef"/>
+<text x="460" y="174" font-size="13" fill="#666666" text-anchor="middle">不能看</text>
+<rect x="503" y="151" width="82" height="36" rx="4" fill="#efefef"/>
+<text x="544" y="174" font-size="13" fill="#666666" text-anchor="middle">不能看</text>
+<text x="460" y="104" font-size="12" fill="#666666" text-anchor="middle">第 3 个</text>
+<text x="238" y="211" font-size="12" fill="#666666" text-anchor="end">第 3 个</text>
+<rect x="251" y="189" width="82" height="36" rx="4" fill="#cce3fd"/>
+<text x="292" y="212" font-size="13" fill="#191919" text-anchor="middle">能看</text>
+<rect x="335" y="189" width="82" height="36" rx="4" fill="#cce3fd"/>
+<text x="376" y="212" font-size="13" fill="#191919" text-anchor="middle">能看</text>
+<rect x="419" y="189" width="82" height="36" rx="4" fill="#cce3fd"/>
+<text x="460" y="212" font-size="13" fill="#191919" text-anchor="middle">能看</text>
+<rect x="503" y="189" width="82" height="36" rx="4" fill="#efefef"/>
+<text x="544" y="212" font-size="13" fill="#666666" text-anchor="middle">不能看</text>
+<text x="544" y="104" font-size="12" fill="#666666" text-anchor="middle">第 4 个</text>
+<text x="238" y="249" font-size="12" fill="#666666" text-anchor="end">第 4 个</text>
+<rect x="251" y="227" width="82" height="36" rx="4" fill="#cce3fd"/>
+<text x="292" y="250" font-size="13" fill="#191919" text-anchor="middle">能看</text>
+<rect x="335" y="227" width="82" height="36" rx="4" fill="#cce3fd"/>
+<text x="376" y="250" font-size="13" fill="#191919" text-anchor="middle">能看</text>
+<rect x="419" y="227" width="82" height="36" rx="4" fill="#cce3fd"/>
+<text x="460" y="250" font-size="13" fill="#191919" text-anchor="middle">能看</text>
+<rect x="503" y="227" width="82" height="36" rx="4" fill="#cce3fd"/>
+<text x="544" y="250" font-size="13" fill="#191919" text-anchor="middle">能看</text>
+<text x="24" y="284" font-size="12" fill="#666666" text-anchor="start">第 3 个位置只能用前 3 个 token 去预测第 4 个。要是看得到后面，训练时就是在抄答案</text>
+</svg>

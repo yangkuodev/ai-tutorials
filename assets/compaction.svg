@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="340" viewBox="0 0 720 340" role="img" font-family='system-ui, -apple-system, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif'>
+<title>压缩让上下文不再一直涨</title>
+<desc>折线图。不压缩时，上下文从第 1 轮的 2000 个 token 每轮增加 1500，到第 30 轮是 45500。超过 2 万就压缩时，第 14 轮和第 24 轮各压缩一次，每次回落到 6000，之后再慢慢涨。</desc>
+<rect x="0.5" y="0.5" width="719" height="339" rx="8" fill="#ffffff" stroke="#e5e5e5"/>
+<text x="24" y="34" font-size="15" fill="#191919" text-anchor="start" font-weight="600">压缩让上下文不再一直涨</text>
+<text x="24" y="54" font-size="12" fill="#666666" text-anchor="start">纵轴是上下文里的 token 数，横轴是对话的轮次</text>
+<line x1="76" y1="262" x2="560" y2="262" stroke="#c2c2c2" stroke-width="1" stroke-linecap="round"/>
+<text x="66" y="266" font-size="12" fill="#666666" text-anchor="end">0</text>
+<line x1="76" y1="228" x2="560" y2="228" stroke="#e7e7e7" stroke-width="1" stroke-linecap="round"/>
+<text x="66" y="232" font-size="12" fill="#666666" text-anchor="end">10K</text>
+<line x1="76" y1="194" x2="560" y2="194" stroke="#e7e7e7" stroke-width="1" stroke-linecap="round"/>
+<text x="66" y="198" font-size="12" fill="#666666" text-anchor="end">20K</text>
+<line x1="76" y1="160" x2="560" y2="160" stroke="#e7e7e7" stroke-width="1" stroke-linecap="round"/>
+<text x="66" y="164" font-size="12" fill="#666666" text-anchor="end">30K</text>
+<line x1="76" y1="126" x2="560" y2="126" stroke="#e7e7e7" stroke-width="1" stroke-linecap="round"/>
+<text x="66" y="130" font-size="12" fill="#666666" text-anchor="end">40K</text>
+<line x1="76" y1="92" x2="560" y2="92" stroke="#e7e7e7" stroke-width="1" stroke-linecap="round"/>
+<text x="66" y="96" font-size="12" fill="#666666" text-anchor="end">50K</text>
+<text x="76" y="281" font-size="12" fill="#666666" text-anchor="middle">1</text>
+<text x="142.8" y="281" font-size="12" fill="#666666" text-anchor="middle">5</text>
+<text x="226.2" y="281" font-size="12" fill="#666666" text-anchor="middle">10</text>
+<text x="309.7" y="281" font-size="12" fill="#666666" text-anchor="middle">15</text>
+<text x="393.1" y="281" font-size="12" fill="#666666" text-anchor="middle">20</text>
+<text x="476.6" y="281" font-size="12" fill="#666666" text-anchor="middle">25</text>
+<text x="560" y="281" font-size="12" fill="#666666" text-anchor="middle">30</text>
+<text x="318" y="302" font-size="12" fill="#666666" text-anchor="middle">第几轮</text>
+<line x1="76" y1="194" x2="560" y2="194" stroke="#666666" stroke-width="1.5" stroke-linecap="round" stroke-dasharray="6 4"/>
+<text x="84" y="187" font-size="12" fill="#666666" text-anchor="start">超过 2 万就压缩</text>
+<path d="M76,255.2 L92.7,250.1 L109.4,245 L126.1,239.9 L142.8,234.8 L159.4,229.7 L176.1,224.6 L192.8,219.5 L209.5,214.4 L226.2,209.3 L242.9,204.2 L259.6,199.1 L276.3,194 L293,188.9 L309.7,183.8 L326.3,178.7 L343,173.6 L359.7,168.5 L376.4,163.4 L393.1,158.3 L409.8,153.2 L426.5,148.1 L443.2,143 L459.9,137.9 L476.6,132.8 L493.2,127.7 L509.9,122.6 L526.6,117.5 L543.3,112.4 L560,107.3" fill="none" stroke="#c2c2c2" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M76,255.2 L92.7,250.1 L109.4,245 L126.1,239.9 L142.8,234.8 L159.4,229.7 L176.1,224.6 L192.8,219.5 L209.5,214.4 L226.2,209.3 L242.9,204.2 L259.6,199.1 L276.3,194 L293,188.9 L293,241.6 L309.7,236.5 L326.3,231.4 L343,226.3 L359.7,221.2 L376.4,216.1 L393.1,211 L409.8,205.9 L426.5,200.8 L443.2,195.7 L459.9,190.6 L459.9,241.6 L476.6,236.5 L493.2,231.4 L509.9,226.3 L526.6,221.2 L543.3,216.1 L560,211" fill="none" stroke="#257de0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="560" cy="107.3" r="4.5" fill="#c2c2c2" stroke="#ffffff" stroke-width="2"/>
+<circle cx="560" cy="211" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<text x="572" y="111.3" font-size="12" fill="#191919" text-anchor="start">不压缩：一直涨</text>
+<text x="572" y="215" font-size="12" fill="#191919" text-anchor="start">压缩：涨到阈值就回落</text>
+<text x="24" y="324" font-size="12" fill="#666666" text-anchor="start">示意：按每轮增加 1500 个 token、超过 2 万就把较早的消息换成摘要（剩 6000）画的，不是实测数据。</text>
+</svg>

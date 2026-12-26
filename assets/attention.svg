@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="300" viewBox="0 0 720 300" role="img" font-family='system-ui, -apple-system, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif'>
+<title>“它”把注意力分给三个 token 的比例</title>
+<desc>“它”对“猫”的注意力权重是 0.576，对“坐”是 0.140，对自己是 0.284。线越粗，权重越大。按这三个权重把三个向量加起来，得到“它”的新向量 [1.436, 0.140]。</desc>
+<rect x="0.5" y="0.5" width="719" height="299" rx="8" fill="#ffffff" stroke="#e5e5e5"/>
+<text x="24" y="34" font-size="15" fill="#191919" text-anchor="start" font-weight="600">“它”把注意力分给三个 token 的比例</text>
+<text x="24" y="54" font-size="12" fill="#666666" text-anchor="start">线越粗，权重越大。三个权重加起来等于 1</text>
+<path d="M360,214 C360,170 190,170 190,128" fill="none" stroke="#257de0" stroke-width="9.2" stroke-linecap="round" stroke-linejoin="round" opacity="0.85"/>
+<path d="M360,214 C360,170 360,170 360,128" fill="none" stroke="#257de0" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" opacity="0.85"/>
+<path d="M360,214 C360,170 530,170 530,128" fill="none" stroke="#257de0" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" opacity="0.85"/>
+<rect x="138" y="84" width="104" height="44" rx="6" fill="#efefef"/>
+<text x="174" y="112" font-size="16" fill="#191919" text-anchor="middle" font-weight="600">猫</text>
+<text x="210" y="111" font-size="12" fill="#666666" text-anchor="middle">[2, 0]</text>
+<text x="156" y="166" font-size="13" fill="#191919" text-anchor="middle" font-weight="600">0.576</text>
+<rect x="308" y="84" width="104" height="44" rx="6" fill="#efefef"/>
+<text x="344" y="112" font-size="16" fill="#191919" text-anchor="middle" font-weight="600">坐</text>
+<text x="380" y="111" font-size="12" fill="#666666" text-anchor="middle">[0, 1]</text>
+<text x="390" y="166" font-size="13" fill="#191919" text-anchor="middle" font-weight="600">0.140</text>
+<rect x="478" y="84" width="104" height="44" rx="6" fill="#efefef"/>
+<text x="514" y="112" font-size="16" fill="#191919" text-anchor="middle" font-weight="600">它</text>
+<text x="550" y="111" font-size="12" fill="#666666" text-anchor="middle">[1, 0]</text>
+<text x="564" y="166" font-size="13" fill="#191919" text-anchor="middle" font-weight="600">0.284</text>
+<rect x="308" y="214" width="104" height="40" rx="6" fill="#ffffff" stroke="#257de0" stroke-width="1.5"/>
+<text x="360" y="240" font-size="16" fill="#191919" text-anchor="middle" font-weight="600">它</text>
+<text x="424" y="239" font-size="12" fill="#666666" text-anchor="start">正在算这个 token 的新向量</text>
+<text x="24" y="282" font-size="12" fill="#666666" text-anchor="start">新向量 = 0.576 × [2, 0] + 0.140 × [0, 1] + 0.284 × [1, 0] = [1.436, 0.140]，一大半来自“猫”</text>
+</svg>

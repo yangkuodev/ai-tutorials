@@ -10,7 +10,7 @@
   7. 顺序：每一篇的前置知识，在周计划里都排在它前面；★ 的篇只依赖 ★ 的篇；项目的里程碑用时加得对
   8. 面试题索引（8.2 第五节）和各篇的题目一一对应
   9. 每一篇末尾的导航是最新的
- 10. assets/ 里的图都被引用了
+ 10. assets/ 里的图都被引用了，并且和 tools/figures.py 画出来的一样；code/ 和笔记里的代码一样
 
 有问题时退出码是 1。“提示”不影响退出码。
 """
@@ -368,14 +368,16 @@ def check_generated() -> None:
         problems.append(f"{len(stale)} 篇末尾的导航不是最新的（比如 {stale[0]}）。运行 py -X utf8 tools/nav.py")
 
 
-def check_code_dir() -> None:
-    """code/ 是从笔记里抽出来的，改了笔记要重新抽。"""
-    script = notes.ROOT / "tools" / "extract_code.py"
-    if not script.exists() or not (notes.ROOT / "code").is_dir():
-        return
-    done = subprocess.run([sys.executable, "-X", "utf8", str(script), "--check"], capture_output=True, cwd=notes.ROOT)
-    if done.returncode:
-        problems.append("code/ 和笔记里的代码对不上。运行 py -X utf8 tools/extract_code.py")
+def check_generated_dirs() -> None:
+    """code/ 是从笔记里抽出来的，assets/ 里的图是脚本画的。来源改了，要重新生成。"""
+    for folder, script, what in (("code", "extract_code.py", "和笔记里的代码对不上"),
+                                 ("assets", "figures.py", "里的图和 tools/figures.py 画出来的不一样")):
+        path = notes.ROOT / "tools" / script
+        if not path.exists() or not (notes.ROOT / folder).is_dir():
+            continue
+        done = subprocess.run([sys.executable, "-X", "utf8", str(path), "--check"], capture_output=True, cwd=notes.ROOT)
+        if done.returncode:
+            problems.append(f"{folder}/ {what}。运行 py -X utf8 tools/{script}")
 
 
 def main() -> int:
@@ -389,7 +391,7 @@ def main() -> int:
     totals = check_hours()
     check_milestones()
     check_generated()
-    check_code_dir()
+    check_generated_dirs()
 
     print(f"笔记文件：{len(files)} 个")
     print(f"链接：内部 {internal} 个，外部 {external} 个；图片 {images} 张")

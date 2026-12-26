@@ -217,4 +217,4 @@ flowchart TD
 
 **面试题不是真题。** “面试会怎么问”来自公开面经和对岗位要求的归纳，不代表任何一家公司的原题。
 
-**图用 Mermaid 画，公式用 LaTeX 写。** VS Code（装 Markdown Preview Mermaid Support 插件）、Typora、Obsidian 都能直接显示。
+**流程和结构用 Mermaid 画，带数据的图和示意图是 `assets/` 里的 SVG，公式用 LaTeX 写。** VS Code（装 Markdown Preview Mermaid Support 插件）、Typora、Obsidian 都能直接显示。SVG 是 [`tools/figures.py`](tools/README.md) 画的，图里的数字都取自正文；位置是随手摆的那几张，图上写了“示意”。

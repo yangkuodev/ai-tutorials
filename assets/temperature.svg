@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="310" viewBox="0 0 720 310" role="img" font-family='system-ui, -apple-system, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif'>
+<title>温度怎么改变下一个 token 的概率分布</title>
+<desc>三组柱状图。T=0.5 时四个候选的概率是 0.88、0.10、0.02、0.00；T=1 时是 0.65、0.22、0.09、0.04；T=1.5 时是 0.52、0.25、0.14、0.08。温度越低越集中，越高越分散。</desc>
+<rect x="0.5" y="0.5" width="719" height="309" rx="8" fill="#ffffff" stroke="#e5e5e5"/>
+<text x="24" y="34" font-size="15" fill="#191919" text-anchor="start" font-weight="600">温度怎么改变下一个 token 的概率分布</text>
+<text x="24" y="54" font-size="12" fill="#666666" text-anchor="start">同一组分数，除以不同的 T 再做 softmax</text>
+<line x1="64" y1="250" x2="690" y2="250" stroke="#c2c2c2" stroke-width="1" stroke-linecap="round"/>
+<text x="58" y="254" font-size="12" fill="#666666" text-anchor="end">0</text>
+<line x1="64" y1="212.5" x2="690" y2="212.5" stroke="#e7e7e7" stroke-width="1" stroke-linecap="round"/>
+<text x="58" y="216.5" font-size="12" fill="#666666" text-anchor="end">0.25</text>
+<line x1="64" y1="175" x2="690" y2="175" stroke="#e7e7e7" stroke-width="1" stroke-linecap="round"/>
+<text x="58" y="179" font-size="12" fill="#666666" text-anchor="end">0.5</text>
+<line x1="64" y1="137.5" x2="690" y2="137.5" stroke="#e7e7e7" stroke-width="1" stroke-linecap="round"/>
+<text x="58" y="141.5" font-size="12" fill="#666666" text-anchor="end">0.75</text>
+<line x1="64" y1="100" x2="690" y2="100" stroke="#e7e7e7" stroke-width="1" stroke-linecap="round"/>
+<text x="58" y="104" font-size="12" fill="#666666" text-anchor="end">1</text>
+<text x="160" y="84" font-size="13" fill="#191919" text-anchor="middle" font-weight="600">T = 0.5：更集中</text>
+<path d="M81.5,250 V122 Q81.5,118 85.5,118 H99.5 Q103.5,118 103.5,122 V250 Z" fill="#257de0"/>
+<text x="92.5" y="112" font-size="12" fill="#191919" text-anchor="middle">0.88</text>
+<text x="92.5" y="269" font-size="13" fill="#666666" text-anchor="middle">好</text>
+<path d="M126.5,250 V239 Q126.5,235 130.5,235 H144.5 Q148.5,235 148.5,239 V250 Z" fill="#257de0"/>
+<text x="137.5" y="229" font-size="12" fill="#191919" text-anchor="middle">0.10</text>
+<text x="137.5" y="269" font-size="13" fill="#666666" text-anchor="middle">不错</text>
+<path d="M171.5,250 V250 Q171.5,247 174.5,247 H190.5 Q193.5,247 193.5,250 V250 Z" fill="#257de0"/>
+<text x="182.5" y="241" font-size="12" fill="#191919" text-anchor="middle">0.02</text>
+<text x="182.5" y="269" font-size="13" fill="#666666" text-anchor="middle">热</text>
+<text x="227.5" y="244" font-size="12" fill="#191919" text-anchor="middle">0.00</text>
+<text x="227.5" y="269" font-size="13" fill="#666666" text-anchor="middle">糟</text>
+<text x="380" y="84" font-size="13" fill="#191919" text-anchor="middle" font-weight="600">T = 1：不调整</text>
+<path d="M301.5,250 V156.5 Q301.5,152.5 305.5,152.5 H319.5 Q323.5,152.5 323.5,156.5 V250 Z" fill="#257de0"/>
+<text x="312.5" y="146.5" font-size="12" fill="#191919" text-anchor="middle">0.65</text>
+<text x="312.5" y="269" font-size="13" fill="#666666" text-anchor="middle">好</text>
+<path d="M346.5,250 V221 Q346.5,217 350.5,217 H364.5 Q368.5,217 368.5,221 V250 Z" fill="#257de0"/>
+<text x="357.5" y="211" font-size="12" fill="#191919" text-anchor="middle">0.22</text>
+<text x="357.5" y="269" font-size="13" fill="#666666" text-anchor="middle">不错</text>
+<path d="M391.5,250 V240.5 Q391.5,236.5 395.5,236.5 H409.5 Q413.5,236.5 413.5,240.5 V250 Z" fill="#257de0"/>
+<text x="402.5" y="230.5" font-size="12" fill="#191919" text-anchor="middle">0.09</text>
+<text x="402.5" y="269" font-size="13" fill="#666666" text-anchor="middle">热</text>
+<path d="M436.5,250 V248 Q436.5,244 440.5,244 H454.5 Q458.5,244 458.5,248 V250 Z" fill="#257de0"/>
+<text x="447.5" y="238" font-size="12" fill="#191919" text-anchor="middle">0.04</text>
+<text x="447.5" y="269" font-size="13" fill="#666666" text-anchor="middle">糟</text>
+<text x="600" y="84" font-size="13" fill="#191919" text-anchor="middle" font-weight="600">T = 1.5：更分散</text>
+<path d="M521.5,250 V176 Q521.5,172 525.5,172 H539.5 Q543.5,172 543.5,176 V250 Z" fill="#257de0"/>
+<text x="532.5" y="166" font-size="12" fill="#191919" text-anchor="middle">0.52</text>
+<text x="532.5" y="269" font-size="13" fill="#666666" text-anchor="middle">好</text>
+<path d="M566.5,250 V216.5 Q566.5,212.5 570.5,212.5 H584.5 Q588.5,212.5 588.5,216.5 V250 Z" fill="#257de0"/>
+<text x="577.5" y="206.5" font-size="12" fill="#191919" text-anchor="middle">0.25</text>
+<text x="577.5" y="269" font-size="13" fill="#666666" text-anchor="middle">不错</text>
+<path d="M611.5,250 V233 Q611.5,229 615.5,229 H629.5 Q633.5,229 633.5,233 V250 Z" fill="#257de0"/>
+<text x="622.5" y="223" font-size="12" fill="#191919" text-anchor="middle">0.14</text>
+<text x="622.5" y="269" font-size="13" fill="#666666" text-anchor="middle">热</text>
+<path d="M656.5,250 V242 Q656.5,238 660.5,238 H674.5 Q678.5,238 678.5,242 V250 Z" fill="#257de0"/>
+<text x="667.5" y="232" font-size="12" fill="#191919" text-anchor="middle">0.08</text>
+<text x="667.5" y="269" font-size="13" fill="#666666" text-anchor="middle">糟</text>
+<text x="24" y="292" font-size="12" fill="#666666" text-anchor="start">横轴是候选的下一个 token，纵轴是它被选中的概率</text>
+</svg>
