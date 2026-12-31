@@ -32,7 +32,7 @@ py -X utf8 tools\mermaid_check.py
 - **Mermaid 的发行文件**，放在 `tools/vendor/mermaid.min.js`。它有 3.5 MB，没有进 git。文件不在的时候，从 `https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js` 下载。
 - **Chrome 或者 Edge**。脚本用无界面模式启动它，用的是临时的用户目录，跑完就删，不影响平时用的浏览器。
 
-各个 Markdown 阅读器自带的 Mermaid 版本不一样。2026-12-26 用 9.4.3、10.9.8、11.17.2 三个版本各跑了一遍，当时的 86 张图都能渲染。两个老版本的发行文件也放在 `tools/vendor/` 里，换一个版本跑是这样写：
+各个 Markdown 阅读器自带的 Mermaid 版本不一样。2026-12-26 用 9.4.3、10.9.8、11.17.2 三个版本各跑了一遍，当时的 86 张图都能渲染；2026-12-30 加了一张图之后又各跑了一遍，87 张都能渲染。两个老版本的发行文件也放在 `tools/vendor/` 里，换一个版本跑是这样写：
 
 ```powershell
 py -X utf8 tools\mermaid_check.py --lib tools\vendor\mermaid-9.4.3.min.js
